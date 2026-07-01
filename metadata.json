@@ -1,0 +1,280 @@
+{
+	"name": "Depth Wave Field",
+	"slug": "depth-wave-field",
+	"version": 1,
+	"description": "A perspective grid of small glowing dots forms an undulating 3D wave terrain that recedes into the distance and fades to black \u2014 the look of a topographic depth-sensing point cloud. Smooth traveling waves ripple through the field; crests glow electric violet, troughs and far rows sink into deep indigo. The pointer pushes a ripple toward the cursor.",
+	"dependencies": [
+		"three"
+	],
+	"authorName": "@ybouane",
+	"authorUrl": "https://x.com/ybouane",
+	"tags": [
+		"3d",
+		"point-cloud",
+		"depth",
+		"waves",
+		"terrain",
+		"purple",
+		"particles",
+		"technical",
+		"three",
+		"premium"
+	],
+	"category": "Premium",
+	"featured": false,
+	"dateCreated": 1781913600000,
+	"poster": "/images/heroes/depth-wave-field.png",
+	"install": {
+		"package": "@crazygl/hero-depth-wave-field"
+	},
+	"config": {
+		"managedWidth": true,
+		"innerWidth": 1180,
+		"managedHeight": true,
+		"defaultHeight": 760,
+		"styleInheritance": "none",
+		"usesCanvas": true,
+		"usesWebGL": true,
+		"usesThree": true,
+		"pointerTracking": true,
+		"resizeTracking": true,
+		"scrollTracking": false,
+		"supportsImages": false,
+		"supportsTransparency": true,
+		"interactive": true,
+		"supportsFontCustomization": true,
+		"interactivityModes": [
+			"pointer",
+			"none"
+		],
+		"interactivity": "pointer"
+	},
+	"customizer": {
+		"sections": [
+			{
+				"label": "Content",
+				"fields": [
+					{
+						"id": "contentType",
+						"label": "Content Type",
+						"type": "select",
+						"default": "heading",
+						"options": [
+							{
+								"label": "Heading",
+								"value": "heading"
+							},
+							{
+								"label": "Two Columns",
+								"value": "two-columns"
+							},
+							{
+								"label": "Custom",
+								"value": "custom"
+							}
+						]
+					},
+					{
+						"id": "heading",
+						"label": "Heading",
+						"type": "text",
+						"default": "Powerful 3D depth sensing.",
+						"showWhen": {
+							"contentType": "heading"
+						}
+					},
+					{
+						"id": "subheading",
+						"label": "Subheading",
+						"type": "textarea",
+						"default": "A live point cloud rippling through space \u2014 the same depth data that powers next-generation 3D imaging, rendered in real time.",
+						"showWhen": {
+							"contentType": "heading"
+						}
+					},
+					{
+						"id": "column1",
+						"label": "Column 1",
+						"type": "node",
+						"default": "<h2>Sense in 3D</h2><p>Every dot is a depth sample. Together they trace a surface in real space, rippling as the scene moves.</p>",
+						"showWhen": {
+							"contentType": "two-columns"
+						}
+					},
+					{
+						"id": "column2",
+						"label": "Column 2",
+						"type": "node",
+						"default": "<h2>Real perspective</h2><p>The grid recedes into the distance and dissolves to black \u2014 far points shrink and fade exactly like a real depth-camera point cloud.</p>",
+						"showWhen": {
+							"contentType": "two-columns"
+						}
+					},
+					{
+						"id": "content",
+						"label": "Content",
+						"type": "node",
+						"default": "<h1>Powerful 3D depth sensing.</h1>",
+						"showWhen": {
+							"contentType": "custom"
+						}
+					}
+				]
+			},
+			{
+				"label": "Grid",
+				"fields": [
+					{
+						"id": "gridResolution",
+						"label": "Grid resolution",
+						"type": "slider",
+						"default": 120,
+						"min": 40,
+						"max": 200,
+						"step": 1,
+						"description": "Points per side. 120 reads as a dense depth cloud; below 60 the dots feel sparse, above 180 they merge into a sheet."
+					},
+					{
+						"id": "gridSize",
+						"label": "Grid size",
+						"type": "slider",
+						"default": 36,
+						"min": 10,
+						"max": 60,
+						"step": 0.5,
+						"unit": "world",
+						"description": "World extent of the grid. Larger spreads the dots and lets the field recede further into the distance."
+					},
+					{
+						"id": "pointSize",
+						"label": "Dot size",
+						"type": "slider",
+						"default": 1.8,
+						"min": 0.5,
+						"max": 4,
+						"step": 0.05,
+						"description": "Base radius of each glowing dot before perspective shrinks the far ones. Around 1.8 gives crisp crest highlights without blobbing."
+					}
+				]
+			},
+			{
+				"label": "Waves",
+				"fields": [
+					{
+						"id": "waveHeight",
+						"label": "Wave height",
+						"type": "slider",
+						"default": 2.2,
+						"min": 0,
+						"max": 6,
+						"step": 0.05,
+						"unit": "world",
+						"description": "Vertical amplitude of the terrain. 0 flattens to a plane; 2.2 gives rolling crests and deep troughs. Above 4 the front rows start to clip the camera."
+					},
+					{
+						"id": "waveSpeed",
+						"label": "Wave speed",
+						"type": "slider",
+						"default": 1,
+						"min": 0,
+						"max": 3,
+						"step": 0.02,
+						"description": "How fast the waves travel through the field. 0 freezes the terrain; 1 is a calm ocean-swell pace."
+					},
+					{
+						"id": "waveScale",
+						"label": "Wave scale",
+						"type": "slider",
+						"default": 1,
+						"min": 0.2,
+						"max": 3,
+						"step": 0.02,
+						"description": "Wavelength of the dominant swell. Lower = long, broad rollers; higher = tight, choppy ripples."
+					}
+				]
+			},
+			{
+				"label": "Color",
+				"fields": [
+					{
+						"id": "crestColor",
+						"label": "Crest colour",
+						"type": "color",
+						"default": "#c14bff",
+						"description": "Bright violet that lights the wave crests. The highest, nearest points glow this colour."
+					},
+					{
+						"id": "troughColor",
+						"label": "Trough colour",
+						"type": "color",
+						"default": "#2a1a7a",
+						"description": "Deep indigo for the troughs and the distant rows before they fade to black."
+					},
+					{
+						"id": "backgroundColor",
+						"label": "Background colour",
+						"type": "color",
+						"default": "#000000",
+						"showWhen": {
+							"transparent": false
+						},
+						"description": "The void the field dissolves into. Pure black sells the depth-sensing look; a deep blue-violet softens it."
+					}
+				]
+			},
+			{
+				"label": "Camera",
+				"fields": [
+					{
+						"id": "cameraTilt",
+						"label": "Camera tilt",
+						"type": "slider",
+						"default": 38,
+						"min": 10,
+						"max": 70,
+						"step": 0.5,
+						"unit": "\u00b0",
+						"description": "How far the camera looks down across the grid. Low tilt skims along the surface (long horizon); high tilt looks down at the terrain from above."
+					},
+					{
+						"id": "fogDensity",
+						"label": "Depth fade",
+						"type": "slider",
+						"default": 1,
+						"min": 0,
+						"max": 2,
+						"step": 0.02,
+						"description": "How fast far points fade to black. 0 keeps the whole grid visible to the horizon; 2 dissolves it close to the camera for a tight, moody field."
+					}
+				]
+			},
+			{
+				"label": "Interaction",
+				"fields": [
+					{
+						"id": "pointerRipple",
+						"label": "Pointer ripple",
+						"type": "slider",
+						"default": 0.6,
+						"min": 0,
+						"max": 2,
+						"step": 0.02,
+						"description": "How strongly the cursor lifts a ripple in the field beneath it. 0 ignores the pointer; 2 sends a pronounced bulge chasing the cursor."
+					}
+				]
+			},
+			{
+				"label": "Backdrop",
+				"fields": [
+					{
+						"id": "transparent",
+						"label": "Transparent background",
+						"type": "toggle",
+						"default": false,
+						"description": "Drop the black backdrop so the point cloud composites over your own page background."
+					}
+				]
+			}
+		]
+	}
+}

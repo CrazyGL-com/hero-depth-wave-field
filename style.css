@@ -1,0 +1,55 @@
+crazygl-hero[data-crazygl="depth-wave-field"] {
+	canvas.crazygl-dwf-canvas {
+		display: block;
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+	}
+
+	crazygl-stage {
+		position: absolute;
+		inset: 0;
+		z-index: 0;
+		overflow: hidden;
+	}
+
+	/* Content sits above the canvas. The heading lives on the left so the
+	   wave terrain reads behind it; the wrapper constrains the inner width
+	   and injects the user-selected font on the root. */
+	crazygl-content {
+		position: absolute;
+		inset: 0;
+		z-index: 2;
+		display: flex;
+		align-items: center;
+		pointer-events: none;
+		padding-inline: clamp(1.25rem, 4vw, 4rem);
+
+		.crazygl-dwf-copy {
+			max-width: min(560px, 56vw);
+			color: rgba(255, 255, 255, 0.97);
+			text-shadow:
+				0 2px 24px rgba(0, 0, 0, 0.7),
+				0 0 80px rgba(0, 0, 0, 0.6);
+			pointer-events: auto;
+
+			crazygl-heading,
+			h1 {
+				color: #ffffff;
+				font-weight: 600;
+				letter-spacing: -0.02em;
+				line-height: 1.03;
+				margin: 0 0 0.55em;
+			}
+
+			crazygl-subheading,
+			p {
+				color: rgba(232, 224, 255, 0.82);
+				line-height: 1.55;
+				margin: 0;
+				max-width: 40ch;
+			}
+		}
+	}
+}

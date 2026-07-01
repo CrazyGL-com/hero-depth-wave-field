@@ -1,0 +1,23 @@
+import * as React from 'react';
+export type WaveStageProps = {
+    gridResolution: number;
+    gridSize: number;
+    pointSize: number;
+    waveHeight: number;
+    waveSpeed: number;
+    waveScale: number;
+    crestColor: string;
+    troughColor: string;
+    backgroundColor: string;
+    cameraTilt: number;
+    fogDensity: number;
+    pointerRipple: number;
+    transparent: boolean;
+    pointerX: number;
+    pointerY: number;
+    pointerActive: boolean;
+    isStatic: boolean;
+    reducedMotion: boolean;
+    rootRef: React.RefObject<HTMLElement>;
+};
+export default function WaveStage(props: WaveStageProps): import("react/jsx-runtime").JSX.Element;
